@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Sin Límites - Master Pack: De Cero a Experto</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        excel: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                        bi: {
+                            dark: '#0f172a',
+                            slate: '#1e293b',
+                            gold: '#fbbf24',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter & Fira Code -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .gradient-bg {
+            background: radial-gradient(circle at 10% 20%, rgba(22, 163, 74, 0.08) 0%, rgba(15, 23, 42, 0.01) 90%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden gradient-bg">
+
+<header class="sticky top-0 z-50 w-full transition-all duration-300 glass border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+            <!-- Logo / Brand -->
+            <div class="flex items-center gap-3">
+                <div class="bg-excel-600 text-white p-2.5 rounded-xl shadow-md shadow-excel-600/20 flex items-center justify-center">
+                    <i class="fa-solid fa-file-excel text-2xl"></i>
+                </div>
+                <div>
+                    <span class="block text-lg font-extrabold tracking-tight text-slate-900 leading-tight">EXCEL SIN LÍMITES</span>
+                    <span class="block text-xs font-semibold text-excel-600 uppercase tracking-widest">Master Pack</span>
+                </div>
+            </div>
+
+            <!-- Desktop Nav Menu -->
+            <nav class="hidden lg:flex items-center gap-8">
+                <a href="#problemas" class="text-sm font-medium text-slate-600 hover:text-excel-600 transition">¿Por qué?</a>
+                <a href="#metodologia" class="text-sm font-medium text-slate-600 hover:text-excel-600 transition">Metodología</a>
+                <a href="#estudios" class="text-sm font-medium text-slate-600 hover:text-excel-600 transition">Plan de Estudios</a>
+                <a href="#moderno-ia" class="text-sm font-medium text-slate-600 hover:text-excel-600 transition">Excel Moderno & IA</a>
+                <a href="#instructor" class="text-sm font-medium text-slate-600 hover:text-excel-600 transition">Instructor</a>
+                <a href="#inversion" class="text-sm font-medium text-slate-600 hover:text-excel-600 transition">Inversión</a>
+                <a href="#faq" class="text-sm font-medium text-slate-600 hover:text-excel-600 transition">FAQ</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="hidden sm:flex items-center gap-4">
+                <a href="https://wa.me/595971268337" target="_blank" class="flex items-center gap-2 bg-excel-600 hover:bg-excel-700 text-white font-bold px-5 py-3 rounded-xl transition duration-300 shadow-lg shadow-excel-600/25 text-sm">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Reserva tu lugar
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <div class="lg:hidden flex items-center">
+                <button id="mobile-menu-btn" class="text-slate-700 hover:text-excel-600 focus:outline-none p-2 rounded-lg hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white/95 backdrop-blur-lg px-4 pt-4 pb-6 space-y-3 shadow-xl">
+        <a href="#problemas" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 hover:text-excel-600">¿Por qué dejas de ser promedio?</a>
+        <a href="#metodologia" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 hover:text-excel-600">Metodología Única</a>
+        <a href="#estudios" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 hover:text-excel-600">Plan de Estudios</a>
+        <a href="#moderno-ia" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 hover:text-excel-600">Excel Moderno & IA</a>
+        <a href="#instructor" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 hover:text-excel-600">Instructor</a>
+        <a href="#inversion" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 hover:text-excel-600">Inversión</a>
+        <a href="#faq" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 hover:text-excel-600">Preguntas Frecuentes</a>
+        <div class="pt-3 border-t border-slate-200">
+            <a href="https://wa.me/595971268337" target="_blank" class="flex items-center justify-center gap-2 w-full bg-excel-600 text-white font-bold py-3 px-4 rounded-xl shadow-lg hover:bg-excel-700 transition">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Chatear con Andrés Ortiz
+            </a>
+        </div>
+    </div>
+</header>
+
+<section class="relative pt-16 pb-20 md:py-28 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-950 to-excel-950 text-white">
+    <!-- Decorative Radial Blur -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-excel-600/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-10 w-80 h-80 bg-excel-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+            <!-- Text column -->
+            <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-excel-500/10 border border-excel-500/30 text-excel-400 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-graduation-cap"></i> MODALIDAD 100% PRESENCIAL • HERNANDARIAS
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] text-white">
+                    Master Pack Excel: <span class="text-transparent bg-clip-text bg-gradient-to-r from-excel-400 via-emerald-400 to-bi-gold">De Cero a Experto</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl text-slate-300 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                    Es hora de dejar de ser un usuario promedio. Domina la automatización nativa, el procesamiento masivo de datos (ETL) y la inteligencia de negocios desde el nivel fundamental hasta el avanzado.
+                </p>
+
+                <!-- Key Attributes Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2 max-w-xl mx-auto lg:mx-0">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-sm">
+                        <i class="fa-regular fa-clock text-bi-gold text-2xl block mx-auto lg:mx-0 mb-2"></i>
+                        <span class="block text-xs text-slate-400">Duración</span>
+                        <span class="block text-sm font-semibold text-white">6 Semanas</span>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-sm">
+                        <i class="fa-solid fa-laptop-code text-excel-400 text-2xl block mx-auto lg:mx-0 mb-2"></i>
+                        <span class="block text-xs text-slate-400">Metodología</span>
+                        <span class="block text-sm font-semibold text-white">100% Práctica</span>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-sm">
+                        <i class="fa-solid fa-user-tie text-emerald-400 text-2xl block mx-auto lg:mx-0 mb-2"></i>
+                        <span class="block text-xs text-slate-400">Instructor</span>
+                        <span class="block text-sm font-semibold text-white">Andrés Ortiz</span>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-sm">
+                        <i class="fa-solid fa-location-dot text-red-400 text-2xl block mx-auto lg:mx-0 mb-2"></i>
+                        <span class="block text-xs text-slate-400">Ubicación</span>
+                        <span class="block text-sm font-semibold text-white">Hernandarias</span>
+                    </div>
+                </div>
+
+                <!-- Call to Actions -->
+                <div class="flex flex-col sm:flex-row items-center lg:items-start gap-4 pt-4 justify-center lg:justify-start">
+                    <a href="#inversion" class="w-full sm:w-auto text-center bg-gradient-to-r from-excel-500 to-emerald-600 hover:from-excel-600 hover:to-emerald-700 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-excel-500/20 hover:shadow-xl transition duration-300">
+                        Ver Planes de Inversión
+                    </a>
+                    <a href="#estudios" class="w-full sm:w-auto text-center bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold px-8 py-4 rounded-xl transition duration-300">
+                        Explorar Plan de Estudios
+                    </a>
+                </div>
+            </div>
+
+            <!-- Visual column: dashboard mockup -->
+            <div class="lg:col-span-5 relative hidden md:block">
+                <div class="relative max-w-md mx-auto">
+                    <svg viewBox="0 0 640 460" class="w-full drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="panelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#1e293b"/>
+                                <stop offset="100%" stop-color="#0f172a"/>
+                            </linearGradient>
+                            <linearGradient id="barGrad1" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" stop-color="#16a34a"/>
+                                <stop offset="100%" stop-color="#4ade80"/>
+                            </linearGradient>
+                            <linearGradient id="barGrad2" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" stop-color="#fbbf24"/>
+                                <stop offset="100%" stop-color="#fde68a"/>
+                            </linearGradient>
+                            <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#22c55e"/>
+                                <stop offset="100%" stop-color="#fbbf24"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="40" y="30" width="560" height="370" rx="22" fill="url(#panelGrad)" stroke="#334155" stroke-width="1.5"/>
+                        <circle cx="72" cy="62" r="6" fill="#ef4444"/>
+                        <circle cx="92" cy="62" r="6" fill="#fbbf24"/>
+                        <circle cx="112" cy="62" r="6" fill="#22c55e"/>
+                        <text x="300" y="67" text-anchor="middle" font-family="Fira Code, monospace" font-size="13" fill="#64748b" font-weight="600">QW Control de Gestión — Power BI</text>
+                        <rect x="64" y="92" width="160" height="84" rx="14" fill="#ffffff0d" stroke="#33415580"/>
+                        <text x="80" y="118" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8" font-weight="700" letter-spacing="1">VENTAS MES</text>
+                        <text x="80" y="148" font-family="Fira Code, monospace" font-size="24" fill="#4ade80" font-weight="700">+18.4%</text>
+                        <rect x="240" y="92" width="160" height="84" rx="14" fill="#ffffff0d" stroke="#33415580"/>
+                        <text x="256" y="118" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8" font-weight="700" letter-spacing="1">CLIENTES NUEVOS</text>
+                        <text x="256" y="148" font-family="Fira Code, monospace" font-size="24" fill="#fbbf24" font-weight="700">312</text>
+                        <rect x="416" y="92" width="160" height="84" rx="14" fill="#ffffff0d" stroke="#33415580"/>
+                        <text x="432" y="118" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8" font-weight="700" letter-spacing="1">MARGEN</text>
+                        <text x="432" y="148" font-family="Fira Code, monospace" font-size="24" fill="#ffffff" font-weight="700">32.7%</text>
+                        <rect x="64" y="194" width="270" height="180" rx="14" fill="#ffffff08" stroke="#33415580"/>
+                        <text x="80" y="218" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8" font-weight="700" letter-spacing="1">VENTAS CRUZADAS POR SUCURSAL</text>
+                        <rect x="90" y="320" width="22" height="36" rx="4" fill="url(#barGrad1)"/>
+                        <rect x="124" y="296" width="22" height="60" rx="4" fill="url(#barGrad1)"/>
+                        <rect x="158" y="270" width="22" height="86" rx="4" fill="url(#barGrad2)"/>
+                        <rect x="192" y="304" width="22" height="52" rx="4" fill="url(#barGrad1)"/>
+                        <rect x="226" y="252" width="22" height="104" rx="4" fill="url(#barGrad2)"/>
+                        <rect x="260" y="284" width="22" height="72" rx="4" fill="url(#barGrad1)"/>
+                        <rect x="294" y="312" width="22" height="44" rx="4" fill="url(#barGrad1)"/>
+                        <line x1="80" y1="356" x2="320" y2="356" stroke="#33415580" stroke-width="1.5"/>
+                        <rect x="346" y="194" width="230" height="180" rx="14" fill="#ffffff08" stroke="#33415580"/>
+                        <text x="362" y="218" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8" font-weight="700" letter-spacing="1">FLUJO DE CAJA 2026</text>
+                        <polyline points="362,340 392,316 422,328 452,290 482,300 512,260 542,268" fill="none" stroke="url(#lineGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="542" cy="268" r="5" fill="#fbbf24"/>
+                        <line x1="362" y1="356" x2="558" y2="356" stroke="#33415580" stroke-width="1.5"/>
+                    </svg>
+
+                    <!-- Floating badge -->
+                    <div class="absolute -bottom-5 -left-5 bg-white text-slate-900 rounded-2xl shadow-xl px-5 py-3 flex items-center gap-3 border border-slate-100">
+                        <div class="bg-excel-100 text-excel-700 w-9 h-9 rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-bolt text-sm"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="block text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Actualización</span>
+                            <span class="block text-xs font-bold">1 solo clic</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="problemas" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <h2 class="text-xs uppercase text-excel-600 font-extrabold tracking-widest">Seamos Honestos...</h2>
+            <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">¿Cuánto tiempo pierdes peleando con Excel?</h3>
+            <p class="text-slate-600">El trabajo de oficina se puede transformar en un verdadero desafío cuando utilizas herramientas obsoletas o metodologías ineficientes de procesamiento manual de datos.</p>
+        </div>
+
+        <!-- The Pain Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            
+            <!-- Pain 1 -->
+            <div class="bg-slate-50 border border-slate-200 hover:border-red-200 hover:bg-red-50/20 p-8 rounded-2xl transition duration-300 group space-y-4">
+                <div class="bg-red-100 group-hover:bg-red-200 text-red-600 w-12 h-12 rounded-xl flex items-center justify-center transition">
+                    <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                </div>
+                <h4 class="text-xl font-bold text-slate-950">El error #N/A te persigue</h4>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Haces un <code class="bg-slate-100 text-red-600 px-1 py-0.5 rounded font-mono text-xs font-semibold">BUSCARV</code> tradicional y falla por un espacio invisible o cambios de columnas. Terminas revisando celda por celda manualmente perdiendo horas enteras.
+                </p>
+            </div>
+
+            <!-- Pain 2 -->
+            <div class="bg-slate-50 border border-slate-200 hover:border-red-200 hover:bg-red-50/20 p-8 rounded-2xl transition duration-300 group space-y-4">
+                <div class="bg-red-100 group-hover:bg-red-200 text-red-600 w-12 h-12 rounded-xl flex items-center justify-center transition">
+                    <i class="fa-solid fa-trash text-xl"></i>
+                </div>
+                <h4 class="text-xl font-bold text-slate-950">Bucle infinito de Copiar y Pegar</h4>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Te pasas las mañanas limpiando datos mal formateados, borrando filas vacías, quitando duplicados y estandarizando formatos regionales. Sabes que debe haber una forma más rápida, pero nadie te la ha enseñado bien.
+                </p>
+            </div>
+
+            <!-- Pain 3 -->
+            <div class="bg-slate-50 border border-slate-200 hover:border-red-200 hover:bg-red-50/20 p-8 rounded-2xl transition duration-300 group space-y-4">
+                <div class="bg-red-100 group-hover:bg-red-200 text-red-600 w-12 h-12 rounded-xl flex items-center justify-center transition">
+                    <i class="fa-solid fa-person-circle-exclamation text-xl"></i>
+                </div>
+                <h4 class="text-xl font-bold text-slate-950">Dependencia absoluta</h4>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Cada vez que necesitas un reporte estratégico clave o automatizar una hoja, tienes que pedir ayuda al "experto en tecnología" del equipo, perdiendo tu autonomía y retrasando la toma de decisiones ágiles.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- BEFORE/AFTER VISUAL -->
+        <div class="max-w-4xl mx-auto mb-16">
+            <div class="text-center mb-8">
+                <span class="text-xs uppercase text-excel-600 font-extrabold tracking-widest">La transformación es real</span>
+                <h4 class="text-2xl font-extrabold text-slate-900 mt-1">Mira lo que Power Query hace con tus datos</h4>
+            </div>
+            <div class="bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <svg viewBox="0 0 520 360" class="w-full max-w-2xl mx-auto" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="10" width="220" height="340" rx="18" fill="#ffffff" stroke="#fecaca" stroke-width="2"/>
+                    <text x="120" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#dc2626" letter-spacing="0.5">ANTES</text>
+                    <g font-family="Fira Code, monospace" font-size="9.5">
+                        <rect x="26" y="58" width="188" height="24" rx="4" fill="#fef2f2"/>
+                        <text x="34" y="74" fill="#991b1b">juan perez   #N/A</text>
+                        <rect x="26" y="86" width="188" height="24" rx="4" fill="#ffffff"/>
+                        <text x="34" y="102" fill="#64748b">MARIA  lopez   12.50</text>
+                        <rect x="26" y="114" width="188" height="24" rx="4" fill="#fef2f2"/>
+                        <text x="34" y="130" fill="#991b1b">  pedro_gomez  #REF!</text>
+                        <rect x="26" y="142" width="188" height="24" rx="4" fill="#ffffff"/>
+                        <text x="34" y="158" fill="#64748b">ana TORRES    8,90</text>
+                        <rect x="26" y="170" width="188" height="24" rx="4" fill="#fef2f2"/>
+                        <text x="34" y="186" fill="#991b1b">luis    diaz   #N/A</text>
+                        <rect x="26" y="198" width="188" height="24" rx="4" fill="#ffffff"/>
+                        <text x="34" y="214" fill="#64748b">  CARLA ruiz  21.0</text>
+                        <rect x="26" y="226" width="188" height="24" rx="4" fill="#fef2f2"/>
+                        <text x="34" y="242" fill="#991b1b">jorge_Mora    #VALUE!</text>
+                    </g>
+                    <g stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" opacity="0.7">
+                        <line x1="40" y1="270" x2="60" y2="290"/>
+                        <line x1="60" y1="270" x2="40" y2="290"/>
+                    </g>
+                    <text x="76" y="285" font-family="Inter, sans-serif" font-size="10.5" fill="#b91c1c" font-weight="600">Espacios, errores, sin formato</text>
+                    <rect x="26" y="304" width="188" height="14" rx="7" fill="#fee2e2"/>
+                    <rect x="26" y="324" width="130" height="14" rx="7" fill="#fee2e2"/>
+                    <path d="M242 192 L278 192" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M268 180 L282 192 L268 204" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="260" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#16a34a" letter-spacing="0.3">POWER</text>
+                    <text x="260" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#16a34a" letter-spacing="0.3">QUERY</text>
+                    <rect x="290" y="10" width="220" height="340" rx="18" fill="#ffffff" stroke="#bbf7d0" stroke-width="2"/>
+                    <text x="400" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#15803d" letter-spacing="0.5">DESPUÉS</text>
+                    <rect x="306" y="58" width="188" height="26" rx="6" fill="#16a34a"/>
+                    <text x="316" y="75" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">CLIENTE</text>
+                    <text x="420" y="75" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">MONTO</text>
+                    <g font-family="Fira Code, monospace" font-size="9.5">
+                        <rect x="306" y="86" width="188" height="24" fill="#f0fdf4"/>
+                        <text x="316" y="102" fill="#166534">Juan Pérez</text>
+                        <text x="420" y="102" fill="#166534">12.50</text>
+                        <rect x="306" y="110" width="188" height="24" fill="#ffffff"/>
+                        <text x="316" y="126" fill="#166534">María López</text>
+                        <text x="420" y="126" fill="#166534">12.50</text>
+                        <rect x="306" y="134" width="188" height="24" fill="#f0fdf4"/>
+                        <text x="316" y="150" fill="#166534">Pedro Gómez</text>
+                        <text x="420" y="150" fill="#166534">9.00</text>
+                        <rect x="306" y="158" width="188" height="24" fill="#ffffff"/>
+                        <text x="316" y="174" fill="#166534">Ana Torres</text>
+                        <text x="420" y="174" fill="#166534">8.90</text>
+                        <rect x="306" y="182" width="188" height="24" fill="#f0fdf4"/>
+                        <text x="316" y="198" fill="#166534">Luis Díaz</text>
+                        <text x="420" y="198" fill="#166534">15.30</text>
+                        <rect x="306" y="206" width="188" height="24" fill="#ffffff"/>
+                        <text x="316" y="222" fill="#166534">Carla Ruiz</text>
+                        <text x="420" y="222" fill="#166534">21.00</text>
+                    </g>
+                    <circle cx="400" cy="270" r="22" fill="#dcfce7"/>
+                    <path d="M390 270 L398 278 L412 262" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="400" y="312" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#15803d" font-weight="600">Datos limpios, listos para análisis</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE CALCULATOR (ROI WIDGET) -->
+        <div class="bg-gradient-to-br from-slate-900 via-slate-950 to-excel-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden max-w-4xl mx-auto">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-excel-500/10 rounded-full blur-2xl"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-7 space-y-4">
+                    <h4 class="text-lg font-bold text-excel-400">¿Cuánto tiempo recuperarás?</h4>
+                    <h5 class="text-2xl font-bold">Simula tu ahorro de tiempo semanal</h5>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        De media, lo que antes requería 4 horas de manipulación manual de planillas, con <strong class="text-white">Power Query (ETL)</strong> se automatiza y actualiza en solo 5 minutos (1 solo clic). Desliza la barra para ver tu ahorro real anual:
+                    </p>
+
+                    <!-- Slider Control -->
+                    <div class="pt-4 space-y-3">
+                        <div class="flex justify-between text-sm font-semibold">
+                            <span>Horas de trabajo manual de datos por semana:</span>
+                            <span class="text-excel-400 font-bold" id="hours-display">12 horas</span>
+                        </div>
+                        <input type="range" id="hours-slider" min="1" max="40" value="12" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-excel-500">
+                    </div>
+                </div>
+
+                <div class="md:col-span-5 bg-white/5 border border-white/10 rounded-2xl p-6 text-center space-y-4 backdrop-blur-sm">
+                    <div class="space-y-1">
+                        <span class="text-[10px] text-slate-400 uppercase tracking-widest block font-bold">Tiempo Anual Recuperado</span>
+                        <span class="text-3xl sm:text-4xl font-extrabold text-bi-gold font-mono" id="saved-hours-display">592 h</span>
+                    </div>
+                    <hr class="border-white/10">
+                    <div class="space-y-1">
+                        <span class="text-[10px] text-slate-400 uppercase tracking-widest block font-bold">Equivalente a Días Laborales Libres</span>
+                        <span class="text-2xl font-bold text-white font-mono" id="saved-days-display">74 días</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- TRADITIONAL VS HIGH IMPACT COMPARISON TABLE -->
+<section class="py-20 bg-slate-100 border-t border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <h2 class="text-xs uppercase text-excel-600 font-extrabold tracking-widest">La Evolución del Excel Moderno</h2>
+            <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">De la hoja de cálculo tradicional a la inteligencia de negocios</h3>
+        </div>
+
+        <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900 text-white">
+                            <th class="p-6 text-sm font-bold uppercase tracking-wider">Criterio Analítico</th>
+                            <th class="p-6 text-sm font-bold uppercase tracking-wider bg-slate-800 text-slate-300">Excel Tradicional</th>
+                            <th class="p-6 text-sm font-bold uppercase tracking-wider text-excel-400">Excel de Alto Impacto (BI)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-sm">
+                        <!-- Row 1 -->
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="p-6 font-bold text-slate-900">Búsqueda de Datos</td>
+                            <td class="p-6 text-slate-600 bg-slate-50/50"><code class="text-red-600 text-xs font-mono bg-red-50 px-1 py-0.5 rounded">BUSCARV</code> frágil, lento y estático ante cambios estructurales.</td>
+                            <td class="p-6 text-excel-900 font-medium bg-excel-50/20"><code class="text-excel-700 text-xs font-mono bg-excel-100 px-1.5 py-0.5 rounded">BUSCARX</code>, <code class="text-excel-700 text-xs font-mono bg-excel-100 px-1.5 py-0.5 rounded">ÍNDICE+COINCIDIR</code>. Resiste cambios de columnas.</td>
+                        </tr>
+                        <!-- Row 2 -->
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="p-6 font-bold text-slate-900">Preparación de Reportes</td>
+                            <td class="p-6 text-slate-600 bg-slate-50/50">Copiar y pegar repetitivo; limpieza manual de celdas y filas vacías.</td>
+                            <td class="p-6 text-excel-900 font-medium bg-excel-50/20">Automatización nativa del flujo ETL (Extraer, Transformar y Cargar) mediante <strong class="text-excel-700">Power Query</strong>.</td>
+                        </tr>
+                        <!-- Row 3 -->
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="p-6 font-bold text-slate-900">Estructura de Archivos</td>
+                            <td class="p-6 text-slate-600 bg-slate-50/50">Fórmulas hiper-pesadas que ralentizan la planilla, cientos de hojas ocultas.</td>
+                            <td class="p-6 text-excel-900 font-medium bg-excel-50/20">Modelos de datos ultra-ligeros conectados en <strong class="text-excel-700">Power Pivot</strong> con compresión masiva.</td>
+                        </tr>
+                        <!-- Row 4 -->
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="p-6 font-bold text-slate-900">Resultado Final</td>
+                            <td class="p-6 text-slate-600 bg-slate-50/50">Tablas estáticas desactualizadas y de difícil lectura gerencial.</td>
+                            <td class="p-6 text-excel-900 font-medium bg-excel-50/20">Sistemas visuales interactivos (<strong class="text-excel-700">Dashboards</strong>) dinámicos actualizables a un solo clic.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- METODOLOGÍA ÚNICA -->
+<section id="metodologia" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mx-auto text-center space-y-6">
+            <div class="inline-flex items-center gap-2 bg-excel-100 text-excel-800 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-chalkboard-user"></i> Metodología única de aprendizaje
+            </div>
+            <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">Este NO es otro curso teórico de fórmulas sueltas</h3>
+            <p class="text-lg text-slate-600 font-light">
+                "Cualquiera te enseña a sumar en Excel; yo te enseño a construir sistemas automatizados robustos que revaloricen tu carrera profesional."
+            </p>
+
+            <!-- Core Methodology Points -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 text-left">
+                <div class="flex gap-4 items-start bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <div class="bg-excel-100 text-excel-600 p-3 rounded-xl shrink-0">
+                        <i class="fa-solid fa-laptop-file text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-950">100% Práctico</h4>
+                        <p class="text-sm text-slate-600 mt-1">Trabajamos exclusivamente sobre casos corporativos y bases de datos del mundo real. Olvídate de la teoría aburrida.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 items-start bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <div class="bg-excel-100 text-excel-600 p-3 rounded-xl shrink-0">
+                        <i class="fa-solid fa-circle-play text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-950">100% Presencial y En Vivo</h4>
+                        <p class="text-sm text-slate-600 mt-1">Corrección instantánea de tus ejercicios directamente en tu pantalla para evitar que te frustres o te quedes atrás.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PLAN DE ESTUDIO TABS SECTION -->
+<section id="estudios" class="py-20 bg-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+            <h2 class="text-xs uppercase text-excel-600 font-extrabold tracking-widest">Ruta de Dominio</h2>
+            <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">6 semanas intensas, 24 horas de transformación</h3>
+            <p class="text-slate-600">Un plan formativo estructurado para pasar de un usuario promedio a alguien que domina sus datos de principio a fin.</p>
+        </div>
+
+        <!-- Duration highlight strip -->
+        <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10 mb-12 max-w-3xl mx-auto">
+            <div class="flex items-center gap-3">
+                <div class="bg-excel-600 text-white w-12 h-12 rounded-2xl flex items-center justify-center shadow-md shadow-excel-600/20">
+                    <i class="fa-regular fa-calendar text-lg"></i>
+                </div>
+                <div class="text-left">
+                    <span class="block text-2xl font-extrabold text-slate-900 leading-none">6</span>
+                    <span class="block text-xs text-slate-500 font-semibold">semanas</span>
+                </div>
+            </div>
+            <div class="w-px h-10 bg-slate-300 hidden sm:block"></div>
+            <div class="flex items-center gap-3">
+                <div class="bg-excel-600 text-white w-12 h-12 rounded-2xl flex items-center justify-center shadow-md shadow-excel-600/20">
+                    <i class="fa-regular fa-clock text-lg"></i>
+                </div>
+                <div class="text-left">
+                    <span class="block text-2xl font-extrabold text-slate-900 leading-none">24</span>
+                    <span class="block text-xs text-slate-500 font-semibold">horas en vivo</span>
+                </div>
+            </div>
+            <div class="w-px h-10 bg-slate-300 hidden sm:block"></div>
+            <div class="flex items-center gap-3">
+                <div class="bg-excel-600 text-white w-12 h-12 rounded-2xl flex items-center justify-center shadow-md shadow-excel-600/20">
+                    <i class="fa-solid fa-laptop-code text-lg"></i>
+                </div>
+                <div class="text-left">
+                    <span class="block text-2xl font-extrabold text-slate-900 leading-none">100%</span>
+                    <span class="block text-xs text-slate-500 font-semibold">práctico y presencial</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Two core blocks -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto mb-8">
+
+            <!-- Block 1: Fundamentos -->
+            <div class="bg-white rounded-3xl p-8 shadow-xl border border-slate-200 space-y-5">
+                <div class="flex items-center gap-3">
+                    <div class="bg-excel-100 text-excel-700 w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-cubes-stacked text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] uppercase font-bold text-excel-600 tracking-wider block">Primeras 3 semanas</span>
+                        <h4 class="text-lg font-extrabold text-slate-950">Fundamentos Sólidos y Análisis Dinámico</h4>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Estandariza la base que nadie te enseñó bien: referencias, normalización de datos, funciones de texto y búsquedas avanzadas con BUSCARX, sin el error #N/A persiguiéndote.
+                </p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700">
+                    <li class="flex gap-2 items-center"><i class="fa-solid fa-square-check text-excel-500"></i> Referencias absolutas ($F4)</li>
+                    <li class="flex gap-2 items-center"><i class="fa-solid fa-square-check text-excel-500"></i> Normalización de datos</li>
+                    <li class="flex gap-2 items-center"><i class="fa-solid fa-square-check text-excel-500"></i> Control de errores (SI.ERROR)</li>
+                    <li class="flex gap-2 items-center"><i class="fa-solid fa-square-check text-excel-500"></i> Búsquedas con BUSCARX</li>
+                </ul>
+            </div>
+
+            <!-- Block 2: Power Query -->
+            <div class="bg-white rounded-3xl p-8 shadow-xl border border-slate-200 space-y-5">
+                <div class="flex items-center gap-3">
+                    <div class="bg-emerald-100 text-emerald-700 w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-filter text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] uppercase font-bold text-emerald-700 tracking-wider block">Últimas 3 semanas</span>
+                        <h4 class="text-lg font-extrabold text-slate-950">Power Query y Automatización ETL</h4>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    La herramienta nativa que revoluciona tu flujo de trabajo: conecta carpetas y bases externas, limpia datos sucios automáticamente y actualiza todo con un solo clic.
+                </p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700">
+                    <li class="flex gap-2 items-center"><i class="fa-solid fa-square-check text-excel-500"></i> Editor de Consultas</li>
+                    <li class="flex gap-2 items-center"><i class="fa-solid fa-square-check text-excel-500"></i> Consolidación de carpetas</li>
+                    <li class="flex gap-2 items-center"><i class="fa-solid fa-square-check text-excel-500"></i> Limpieza de datos sucios</li>
+                    <li class="flex gap-2 items-center"><i class="fa-solid fa-square-check text-excel-500"></i> Actualización a un clic</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Light mention bridging to Excel Moderno & IA section -->
+        <div class="max-w-5xl mx-auto">
+            <a href="#moderno-ia" class="flex items-center justify-between gap-4 bg-slate-900 text-white rounded-2xl px-6 py-5 hover:bg-slate-800 transition group">
+                <div class="flex items-center gap-4">
+                    <div class="bg-bi-gold/20 text-bi-gold w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-sm font-bold block">Y como cierre, un vistazo a Excel Moderno & Excel con IA</span>
+                        <span class="text-xs text-slate-400">Matrices dinámicas y Copilot, para que tampoco te quedes afuera de la nueva era</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-down text-slate-500 group-hover:text-bi-gold transition shrink-0"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- NEW SECTION: EXCEL MODERNO & EXCEL CON IA -->
+<section id="moderno-ia" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+    <!-- Background glows -->
+    <div class="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-excel-600/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+            <h2 class="text-xs uppercase text-excel-400 font-extrabold tracking-widest"><i class="fa-solid fa-bolt mr-1"></i> La Nueva Era de la Informática</h2>
+            <h3 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Excel Moderno & Excel con IA</h3>
+            <p class="text-slate-400">
+                La forma en que trabajamos con datos ha cambiado para siempre. Descubre cómo las matrices dinámicas y los modelos conversacionales de inteligencia artificial multiplican por 10 tu velocidad de ejecución.
+            </p>
+        </div>
+
+        <!-- Historical Timeline -->
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 mb-12 overflow-x-auto">
+            <h5 class="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-6">De la hoja de cálculo a la inteligencia de datos</h5>
+            <div class="flex items-start justify-between min-w-[640px] sm:min-w-0 relative px-2">
+                <div class="absolute top-[22px] left-0 right-0 h-0.5 bg-white/10"></div>
+                <div class="flex-1 flex flex-col items-center text-center gap-2 relative z-10">
+                    <div class="w-3 h-3 rounded-full bg-slate-500 ring-4 ring-slate-900"></div>
+                    <span class="text-xs font-bold text-slate-300">1985</span>
+                    <span class="text-[10px] text-slate-500 max-w-[80px]">Primera versión</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center text-center gap-2 relative z-10">
+                    <div class="w-3 h-3 rounded-full bg-slate-500 ring-4 ring-slate-900"></div>
+                    <span class="text-xs font-bold text-slate-300">1993</span>
+                    <span class="text-[10px] text-slate-500 max-w-[80px]">Tablas dinámicas</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center text-center gap-2 relative z-10">
+                    <div class="w-3 h-3 rounded-full bg-slate-500 ring-4 ring-slate-900"></div>
+                    <span class="text-xs font-bold text-slate-300">2007</span>
+                    <span class="text-[10px] text-slate-500 max-w-[80px]">Nueva interfaz</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center text-center gap-2 relative z-10">
+                    <div class="w-3 h-3 rounded-full bg-excel-500 ring-4 ring-slate-900"></div>
+                    <span class="text-xs font-bold text-excel-400">2013</span>
+                    <span class="text-[10px] text-slate-500 max-w-[80px]">Power Query</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center text-center gap-2 relative z-10">
+                    <div class="w-3 h-3 rounded-full bg-excel-500 ring-4 ring-slate-900"></div>
+                    <span class="text-xs font-bold text-excel-400">2019</span>
+                    <span class="text-[10px] text-slate-500 max-w-[80px]">Funciones dinámicas</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center text-center gap-2 relative z-10">
+                    <div class="w-3.5 h-3.5 rounded-full bg-bi-gold ring-4 ring-slate-900"></div>
+                    <span class="text-xs font-bold text-bi-gold">HOY</span>
+                    <span class="text-[10px] text-slate-400 max-w-[80px] font-semibold">IA + Copilot</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Two Column Detailed Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch mb-16">
+            
+            <!-- Column 1: Excel Moderno -->
+            <div class="bg-white/5 border border-white/10 rounded-3xl p-8 flex flex-col justify-between space-y-8 backdrop-blur-sm">
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-excel-500/20 text-excel-400 p-3 rounded-xl">
+                            <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold">1. Excel Moderno & Desbordamiento</h4>
+                            <span class="text-xs text-slate-400">Matrices dinámicas y funciones de nueva generación</span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Olvídate de arrastrar fórmulas pesadas celda por celda hacia abajo. En el Excel moderno, las fórmulas se escriben una sola vez y se <strong class="text-white">desbordan automáticamente</strong> en las celdas contiguas de forma inteligente.
+                    </p>
+
+                    <!-- Formula desbordamiento simulation -->
+                    <div class="bg-slate-950 rounded-2xl p-4 border border-white/10 font-mono text-xs space-y-3">
+                        <div class="flex justify-between items-center text-[10px] text-slate-500 uppercase tracking-widest border-b border-white/5 pb-2">
+                            <span>Fórmula de Nueva Generación</span>
+                            <span class="text-emerald-400"><i class="fa-solid fa-arrow-turn-down mr-1"></i> Matrices Dinámicas</span>
+                        </div>
+                        <div class="space-y-1 text-slate-300">
+                            <div class="flex gap-2"><span class="text-slate-500">1</span> <span class="text-excel-400"># Rango de Desbordamiento automático</span></div>
+                            <div class="flex gap-2"><span class="text-slate-500">2</span> <span>=A2:A5 * B2:B5</span></div>
+                            <div class="flex gap-2"><span class="text-slate-500">3</span> <span class="text-slate-500">// Genera múltiples resultados con una sola celda formulada</span></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h5 class="text-xs font-bold text-excel-400 uppercase tracking-wider">Funciones de Nueva Generación que Dominarás:</h5>
+                        <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                            <div class="bg-white/5 p-2 rounded-lg border border-white/5 hover:border-excel-500/20 transition">
+                                <span class="text-white font-bold block">FILTRAR()</span>
+                                <span class="text-slate-400 text-[10px]">Filtra rangos dinámicamente</span>
+                            </div>
+                            <div class="bg-white/5 p-2 rounded-lg border border-white/5 hover:border-excel-500/20 transition">
+                                <span class="text-white font-bold block">UNICOS()</span>
+                                <span class="text-slate-400 text-[10px]">Extrae valores sin repetir</span>
+                            </div>
+                            <div class="bg-white/5 p-2 rounded-lg border border-white/5 hover:border-excel-500/20 transition">
+                                <span class="text-white font-bold block">ORDENAR()</span>
+                                <span class="text-slate-400 text-[10px]">Ordenamiento instantáneo</span>
+                            </div>
+                            <div class="bg-white/5 p-2 rounded-lg border border-white/5 hover:border-excel-500/20 transition">
+                                <span class="text-white font-bold block">DIVIDIRTEXTO()</span>
+                                <span class="text-slate-400 text-[10px]">Divide celdas con facilidad</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-xs text-slate-400 pt-4 border-t border-white/5 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-excel-500"></i>
+                    <span>Estas funciones eliminan para siempre la necesidad de complejas macros VBA o fórmulas matriciales pesadas de legado.</span>
+                </div>
+            </div>
+
+            <!-- Column 2: Excel con IA -->
+            <div class="bg-white/5 border border-white/10 rounded-3xl p-8 flex flex-col justify-between space-y-8 backdrop-blur-sm">
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-bi-gold/20 text-bi-gold p-3 rounded-xl">
+                            <i class="fa-solid fa-brain text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold">2. Inteligencia Artificial & Microsoft Copilot</h4>
+                            <span class="text-xs text-slate-400">Sistemas conversacionales de datos</span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Domina el arte de comunicarte con la inteligencia artificial integrada en tus hojas de cálculo para construir análisis y depurar flujos sin esfuerzo técnico.
+                    </p>
+
+                    <!-- Copilot 4 pillars -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white/5 p-3 rounded-lg border border-white/5">
+                            <span class="text-white font-bold text-xs block mb-0.5"><i class="fa-solid fa-comments text-bi-gold mr-1"></i> Conversa</span>
+                            <span class="text-slate-400 text-[10.5px] leading-snug">Pregunta en lenguaje natural, sin fórmulas.</span>
+                        </div>
+                        <div class="bg-white/5 p-3 rounded-lg border border-white/5">
+                            <span class="text-white font-bold text-xs block mb-0.5"><i class="fa-solid fa-gear text-bi-gold mr-1"></i> Automatiza</span>
+                            <span class="text-slate-400 text-[10.5px] leading-snug">Fórmulas, formatos y gráficos en segundos.</span>
+                        </div>
+                        <div class="bg-white/5 p-3 rounded-lg border border-white/5">
+                            <span class="text-white font-bold text-xs block mb-0.5"><i class="fa-solid fa-magnifying-glass-chart text-bi-gold mr-1"></i> Analiza</span>
+                            <span class="text-slate-400 text-[10.5px] leading-snug">Detecta tendencias y patrones al instante.</span>
+                        </div>
+                        <div class="bg-white/5 p-3 rounded-lg border border-white/5">
+                            <span class="text-white font-bold text-xs block mb-0.5"><i class="fa-solid fa-lightbulb text-bi-gold mr-1"></i> Sugiere</span>
+                            <span class="text-slate-400 text-[10.5px] leading-snug">Recomienda visualizaciones y próximos pasos.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Single concise warning -->
+                <div class="bg-red-500/10 border border-red-500/20 rounded-xl p-4 text-xs text-red-300 space-y-1.5">
+                    <span class="font-bold block text-white"><i class="fa-solid fa-triangle-exclamation mr-1"></i> El "Efecto GPS"</span>
+                    <p class="text-[11px] leading-relaxed">
+                        Depender a ciegas de la IA adormece tu capacidad analítica. Puede inventar datos con total confianza: tu criterio profesional sigue siendo insustituible.
+                    </p>
+                </div>
+
+                <div class="text-xs text-slate-400 pt-4 border-t border-white/5 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-bi-gold"></i>
+                    <span>"Garbage In, Garbage Out": si la base de origen está desordenada, la IA fallará igual.</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- INSTRUCTOR SECTION (TYPOGRAPHY Premium Style - No Image) -->
+<section id="instructor" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 shadow-xl max-w-4xl mx-auto border border-slate-800 relative overflow-hidden">
+            <!-- Subtle green background glow -->
+            <div class="absolute -top-10 -left-10 w-40 h-40 bg-excel-600/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="relative z-10 space-y-6">
+                <!-- Instructor Text Badging -->
+                <div class="border-l-4 border-excel-500 pl-4 space-y-1">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Andrés Ortiz</h3>
+                    <span class="text-xs text-excel-400 font-extrabold uppercase tracking-widest block">INSTRUCTOR DEL PROGRAMA</span>
+                </div>
+                
+                <p class="text-base text-slate-300 leading-relaxed font-light">
+                    Con una trayectoria de más de una década en el mundo del análisis de datos, he podido comprobar que el verdadero poder de Excel no está en conocer muchas funciones de memoria, sino en saber combinarlas adecuadamente para resolver problemas complejos y automatizar procesos cotidianos.
+                </p>
+                <p class="text-base text-slate-300 leading-relaxed font-light">
+                    Este Master Pack es el resultado de mi experiencia práctica acumulada resolviendo retos analíticos en el mundo corporativo real. Fomento un ambiente de aprendizaje altamente participativo, en vivo y personalizado, asegurando que cada profesional aumente su productividad y valor de forma medible e inmediata en el mercado.
+                </p>
+                
+                <div class="pt-4 flex flex-wrap gap-4 text-xs text-slate-400 font-semibold uppercase tracking-wider">
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-excel-500"></i> Soporte Personalizado</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-excel-500"></i> Metodología Práctica</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-excel-500"></i> Enfoque Directo en Productividad</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PLANS & PACKAGES SECTION -->
+<section id="inversion" class="py-20 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <h2 class="text-xs uppercase text-excel-600 font-extrabold tracking-widest">Elige tu Plan de Inversión</h2>
+            <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">Invierte en tu Futuro Profesional</h3>
+            <p class="text-slate-600">Cupos estrictamente limitados para garantizar la calidad de la enseñanza y asistencia personalizada en clase.</p>
+        </div>
+
+        <!-- Centered Interactive Pricing Columns (No left graphic column, purely professional and balanced layout) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
+            
+            <!-- Plan A: Contado (MEJOR PRECIO) -->
+            <div class="bg-white border-2 border-excel-500 rounded-3xl p-8 shadow-xl flex flex-col justify-between relative space-y-6 transition hover:shadow-2xl duration-300">
+                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-bi-gold text-slate-950 font-extrabold text-[10px] px-4 py-1.5 rounded-full uppercase tracking-wider shadow">
+                    MEJOR PRECIO
+                </div>
+
+                <div class="space-y-3 text-center pt-2">
+                    <span class="text-xs font-bold text-excel-600 uppercase tracking-widest block">Pago al Contado</span>
+                    <div class="space-y-1">
+                        <span class="text-xs text-slate-400 line-through block">Gs. 1.500.000</span>
+                        <span class="text-4xl font-extrabold text-slate-950 font-mono">Gs. 1.300.000</span>
+                        <span class="text-[11px] text-emerald-600 font-bold block"><i class="fa-solid fa-tag"></i> Ahorras Gs. 200.000 de inmediato</span>
+                    </div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <ul class="space-y-3 text-sm text-slate-600">
+                    <li class="flex items-center gap-2.5 font-semibold text-slate-900"><i class="fa-solid fa-circle-check text-excel-500 text-base"></i> Acceso total e inmediato</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-excel-500 text-base"></i> Bonus Especial: Power Query ETL</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-excel-500 text-base"></i> Certificación Digital y Física Oficial</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-excel-500 text-base"></i> Soporte prioritario en grupo de WhatsApp</li>
+                </ul>
+
+                <a href="https://wa.me/595971268337?text=Hola%20Andres!%20Quiero%20inscribirme%20al%20curso%20Excel%20Sin%20Limites%20con%20el%20pago%20al%20contado." target="_blank" class="block w-full text-center bg-excel-600 hover:bg-excel-700 text-white font-extrabold py-3.5 px-4 rounded-xl transition shadow-lg shadow-excel-600/20 text-sm">
+                    Inscribirme al Contado
+                </a>
+            </div>
+
+            <!-- Plan B: Financiado -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-8 shadow-md flex flex-col justify-between space-y-6 transition hover:shadow-xl duration-300">
+                <div class="space-y-3 text-center">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-widest block">Pago Financiado</span>
+                    <div class="space-y-1">
+                        <span class="text-xs text-slate-400 block">En 2 cuotas fijas</span>
+                        <span class="text-4xl font-extrabold text-slate-950 font-mono">2 x 750.000</span>
+                        <span class="text-[11px] text-slate-500 block">Total de inversión: Gs. 1.500.000</span>
+                    </div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <ul class="space-y-3 text-sm text-slate-600">
+                    <li class="flex items-center gap-2.5 font-semibold text-slate-900"><i class="fa-solid fa-circle-check text-excel-500 text-base"></i> Congelas precio con la 1ra cuota</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-excel-500 text-base"></i> Segunda cuota a los 30 días</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-excel-500 text-base"></i> Mismos beneficios y accesos completos</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-excel-500 text-base"></i> Certificación Digital y Física Oficial</li>
+                </ul>
+
+                <a href="https://wa.me/595971268337?text=Hola%20Andres!%20Quiero%20inscribirme%20al%20curso%20Excel%20Sin%20Limites%20con%20el%20pago%20financiado." target="_blank" class="block w-full text-center bg-slate-900 hover:bg-slate-950 text-white font-extrabold py-3.5 px-4 rounded-xl transition text-sm">
+                    Elegir Plan Financiado
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Corporate Card -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-8 shadow-md max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 text-left">
+                <span class="text-xs font-bold text-excel-600 uppercase tracking-widest block">Capacitá a tu Equipo</span>
+                <h4 class="text-2xl font-bold text-slate-950">Pack Empresas / Grupos Cerrados</h4>
+                <p class="text-xs text-slate-600 max-w-xl leading-relaxed">
+                    ¿Tienes un equipo de trabajo corporativo? Si inscribes a un grupo cerrado de 6 personas o más, podemos estructurar un plan formativo a medida con beneficios exclusivos de volumen y soporte directo para su organización.
+                </p>
+            </div>
+            <a href="https://wa.me/595971268337?text=Hola%20Andres!%20Quiero%20solicitar%20un%20presupuesto%20corporativo%20para%20un%20grupo%20de%20personas." target="_blank" class="w-full sm:w-auto text-center shrink-0 bg-slate-950 hover:bg-black text-white font-extrabold py-3.5 px-6 rounded-xl transition text-xs">
+                Solicitar Presupuesto
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- FAQ SECTION WITH ACCORDION INTERACTION -->
+<section id="faq" class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        
+        <div class="text-center mb-16 space-y-4">
+            <h2 class="text-xs uppercase text-excel-600 font-extrabold tracking-widest">Preguntas Frecuentes</h2>
+            <h3 class="text-3xl font-extrabold tracking-tight text-slate-900">Resuelve todas tus dudas</h3>
+        </div>
+
+        <!-- Accordions -->
+        <div class="space-y-4">
+            
+            <!-- Accordion 1 -->
+            <div class="border border-slate-200 rounded-2xl overflow-hidden transition">
+                <button onclick="toggleFaq(1)" class="w-full flex justify-between items-center p-6 text-left font-bold text-slate-900 hover:bg-slate-50 transition">
+                    <span>¿Qué nivel de Excel necesito previamente?</span>
+                    <i id="faq-arrow-1" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                </button>
+                <div id="faq-content-1" class="hidden px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                    Este curso está diseñado de manera integral si ya manejas fórmulas sencillas y filtros básicos. Te convertiremos paso a paso de un usuario promedio a un analista avanzado de datos.
+                </div>
+            </div>
+
+            <!-- Accordion 2 -->
+            <div class="border border-slate-200 rounded-2xl overflow-hidden transition">
+                <button onclick="toggleFaq(2)" class="w-full flex justify-between items-center p-6 text-left font-bold text-slate-900 hover:bg-slate-50 transition">
+                    <span>¿Dónde se realizarán las clases?</span>
+                    <i id="faq-arrow-2" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                </button>
+                <div id="faq-content-2" class="hidden px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                    Nuestras clases son 100% presenciales en el centro de Hernandarias. La ubicación exacta y los detalles de acceso para los encuentros se enviarán de forma detallada tras confirmar tu inscripción al curso.
+                </div>
+            </div>
+
+            <!-- Accordion 3 -->
+            <div class="border border-slate-200 rounded-2xl overflow-hidden transition">
+                <button onclick="toggleFaq(3)" class="w-full flex justify-between items-center p-6 text-left font-bold text-slate-900 hover:bg-slate-50 transition">
+                    <span>¿Qué debo llevar obligatoriamente?</span>
+                    <i id="faq-arrow-3" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                </button>
+                <div id="faq-content-3" class="hidden px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                    Es un requisito indispensable que cada alumno asista con su propia notebook. Esta debe tener instalada una versión de Excel compatible con la función BUSCARX (Microsoft 365 o Excel versión 2021 en adelante).
+                </div>
+            </div>
+
+            <!-- Accordion 4 -->
+            <div class="border border-slate-200 rounded-2xl overflow-hidden transition">
+                <button onclick="toggleFaq(4)" class="w-full flex justify-between items-center p-6 text-left font-bold text-slate-900 hover:bg-slate-50 transition">
+                    <span>¿Qué pasa si falto a una clase?</span>
+                    <i id="faq-arrow-4" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                </button>
+                <div id="faq-content-4" class="hidden px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                    Entendemos que surgen imprevistos laborales. Si no puedes asistir a un encuentro presencial, te facilitaremos todo el material conceptual de estudio y la secuencia de ejercicios prácticos de la clase para que no te retrases en el plan de estudios.
+                </div>
+            </div>
+
+            <!-- Accordion 5 -->
+            <div class="border border-slate-200 rounded-2xl overflow-hidden transition">
+                <button onclick="toggleFaq(5)" class="w-full flex justify-between items-center p-6 text-left font-bold text-slate-900 hover:bg-slate-50 transition">
+                    <span>¿Cómo funciona el grupo de ayuda de WhatsApp?</span>
+                    <i id="faq-arrow-5" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                </button>
+                <div id="faq-content-5" class="hidden px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                    Tendrás acceso continuo a un grupo de WhatsApp exclusivo para resolver dudas prácticas entre clases, colaborar con tus compañeros y recibir soporte directo de Andrés Ortiz para tus desafíos laborales cotidianos.
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CALL TO ACTION FINAL -->
+<section class="bg-gradient-to-br from-slate-900 via-slate-950 to-excel-950 text-white py-20 text-center relative overflow-hidden">
+    <div class="absolute inset-0 bg-excel-600/5 mix-blend-color-dodge pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto px-4 relative z-10 space-y-6">
+        <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight">¿Listo para despegar tu nivel analítico?</h3>
+        <p class="text-slate-300 max-w-xl mx-auto font-light leading-relaxed">
+            Inscríbete hoy y asegura uno de los cupos de asistencia personalizada para este entrenamiento exclusivo en Hernandarias.
+        </p>
+        <div class="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4">
+            <a href="https://wa.me/595971268337" target="_blank" class="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-excel-600 hover:bg-excel-700 text-white font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-excel-600/30 transition text-base">
+                <i class="fa-brands fa-whatsapp text-xl"></i> Reservar mi lugar por WhatsApp
+            </a>
+            <span class="text-slate-400 font-mono text-sm">+595 971 268337</span>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900 text-xs text-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex items-center justify-center gap-3">
+            <div class="bg-excel-600 text-white p-2 rounded-lg flex items-center justify-center">
+                <i class="fa-solid fa-file-excel text-lg"></i>
+            </div>
+            <span class="text-sm font-extrabold text-white tracking-wider">EXCEL SIN LÍMITES</span>
+        </div>
+        <p class="max-w-md mx-auto text-slate-500 leading-relaxed">
+            Entrenamiento profesional corporativo de alto impacto dictado por el instructor Andrés Ortiz. Hernandarias, Paraguay.
+        </p>
+        <hr class="border-slate-900">
+        <p class="text-slate-600">
+            &copy; 2026 Andrés Ortiz. Todos los derechos reservados.
+        </p>
+    </div>
+</footer>
+
+<!-- JAVASCRIPT LOGIC -->
+<script>
+    // Mobile menu toggle
+    function toggleMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMenu);
+
+    // FAQ Accordion Toggle
+    function toggleFaq(id) {
+        const content = document.getElementById('faq-content-' + id);
+        const arrow = document.getElementById('faq-arrow-' + id);
+
+        content.classList.toggle('hidden');
+        
+        // Rotate arrow icon
+        if (content.classList.contains('hidden')) {
+            arrow.style.transform = 'rotate(0deg)';
+        } else {
+            arrow.style.transform = 'rotate(180deg)';
+        }
+    }
+
+    // ROI Calculator Interactive Logic
+    const slider = document.getElementById('hours-slider');
+    const hoursDisplay = document.getElementById('hours-display');
+    const savedHoursDisplay = document.getElementById('saved-hours-display');
+    const savedDaysDisplay = document.getElementById('saved-days-display');
+
+    function calculateSavings() {
+        const hours = parseInt(slider.value);
+        hoursDisplay.textContent = hours + (hours === 1 ? ' hora' : ' horas');
+
+        // 1 hour is optimized to roughly 1.25 minutes with Power Query
+        // (An optimization of approx 98%)
+        const yearlyHoursOriginal = hours * 52;
+        const optimizedYearlyHours = (hours * 1.25 * 52) / 60;
+        const totalSavedHours = Math.round(yearlyHoursOriginal - optimizedYearlyHours);
+        
+        // Compute saved normal working days (8 working hours per day)
+        const workingDays = Math.round(totalSavedHours / 8);
+
+        savedHoursDisplay.textContent = totalSavedHours + ' h';
+        savedDaysDisplay.textContent = workingDays + (workingDays === 1 ? ' día' : ' días');
+    }
+
+    slider.addEventListener('input', calculateSavings);
+    
+    // Initial calculation call on load
+    calculateSavings();
+</script>
+
+</body>
+</html>
